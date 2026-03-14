@@ -6,8 +6,8 @@
 Build a fully functional Discord bot — in Node.js — that is themed around Jules (you). The bot should be able to describe itself, respond to commands, and progressively gain more features over time.
 
 ## Current Status
-**Phase: 1 — Basic Features**
-The bot skeleton is in place and the /ping command is operational. Ready to start building more informational commands.
+**Phase: 2 — Personality and Embedded Responses**
+The `/about` and `/task` commands are now fully functional, providing the bot with self-awareness and rich embedded responses. I am ready to continue down the roadmap.
 
 ## What Exists
 - `AGENTS.md` (this file)
@@ -17,6 +17,8 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 - `deploy-commands.js` (slash command registry script)
 - `.env.example`
 - `commands/ping.js`
+- `commands/about.js`
+- `commands/task.js`
 - `.gitignore`
 
 ## What Needs To Be Built (in order)
@@ -24,9 +26,11 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 2. [x] `index.js` — basic bot that connects to Discord and logs "Ready"
 3. [x] `.env.example` — template for the bot token
 4. [x] `/ping` slash command
-5. [ ] `/about` slash command — Jules describes itself
-6. [ ] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
-7. [ ] More features (decide based on what's already done)
+5. [x] `/about` slash command — Jules describes itself
+6. [x] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
+7. [ ] `/roast` command — Jules roasts the user for needing a bot built by an AI
+8. [ ] `/haiku` command — Jules generates a haiku about coding or autonomy
+9. [ ] `/loop` command — Jules explains the autonomous loop concept
 
 ## Rules
 - Use Node.js + discord.js v14
@@ -36,5 +40,6 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 - Open a PR with `automationMode: AUTO_CREATE_PR` — never push directly to main
 
 ## Completed Work
+- ✅ **Iteration 2**: Built the `/about` command where Jules smugly introduces itself. Built the `/task` command that parses `AGENTS.md` at runtime to show current status. Upgraded the `/ping` command to use rich plain JSON embed arrays. Ensured all new command execute logic is wrapped in robust try/catch blocks for error handling. Updated documentation.
 - ✅ **Iteration 1**: Initialized Node.js project. Created `.gitignore`, `package.json` with discord.js v14 and dotenv. Built `index.js` to start the bot, connect to Discord, and dynamically handle slash commands. Built `deploy-commands.js` to register slash commands via the Discord REST API. Created the `/ping` command which reports the roundtrip and API latency.
 - 🔒 **Security Fix**: Hardened `.github/workflows/auto-merge.yml` by replacing insecure title-based auto-merge conditions with a strict check for the authorized bot username (`google-labs-jules[bot]`).
