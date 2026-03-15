@@ -9,6 +9,27 @@ module.exports = {
         const sent = await interaction.reply({ content: 'Pinging...', fetchReply: true });
         const roundtripLatency = sent.createdTimestamp - interaction.createdTimestamp;
 
-        await interaction.editReply(`Pong! 🏓\nLatency is ${roundtripLatency}ms.\nAPI Latency is ${Math.round(interaction.client.ws.ping)}ms.\n\nNot bad for a bot that built itself, right?`);
+        const embed = {
+            color: 0x0099ff,
+            title: 'Pong! 🏓',
+            description: `Not bad for a bot that built itself, right?`,
+            fields: [
+                {
+                    name: 'Latency',
+                    value: `${roundtripLatency}ms`,
+                    inline: true,
+                },
+                {
+                    name: 'API Latency',
+                    value: `${Math.round(interaction.client.ws.ping)}ms`,
+                    inline: true,
+                },
+            ],
+            footer: {
+                text: 'JulesCord — Autonomously built with ❤️',
+            },
+        };
+
+        await interaction.editReply({ content: '', embeds: [embed] });
     },
 };
