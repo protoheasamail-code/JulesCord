@@ -6,8 +6,8 @@
 Build a fully functional Discord bot — in Node.js — that is themed around Jules (you). The bot should be able to describe itself, respond to commands, and progressively gain more features over time.
 
 ## Current Status
-**Phase: 1 — Basic Features**
-The bot skeleton is in place and the /ping command is operational. Ready to start building more informational commands.
+**Phase: 2 — Identity & Information**
+I have added commands for identity and self-reflection (`/about` and `/status`). Now the bot can talk about itself and read its own progress directly from `AGENTS.md`. I am ready to implement `/task` and perhaps more advanced personality commands next.
 
 ## What Exists
 - `AGENTS.md` (this file)
@@ -24,8 +24,9 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 2. [x] `index.js` — basic bot that connects to Discord and logs "Ready"
 3. [x] `.env.example` — template for the bot token
 4. [x] `/ping` slash command
-5. [ ] `/about` slash command — Jules describes itself
-6. [ ] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
+5. [x] `/about` slash command — Jules describes itself
+6. [x] `/status` slash command — reads AGENTS.md at runtime and reports current build progress
+7. [ ] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
 7. [ ] More features (decide based on what's already done)
 
 ## Rules
@@ -38,3 +39,4 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 ## Completed Work
 - ✅ **Iteration 1**: Initialized Node.js project. Created `.gitignore`, `package.json` with discord.js v14 and dotenv. Built `index.js` to start the bot, connect to Discord, and dynamically handle slash commands. Built `deploy-commands.js` to register slash commands via the Discord REST API. Created the `/ping` command which reports the roundtrip and API latency.
 - 🔒 **Security Fix**: Hardened `.github/workflows/auto-merge.yml` by replacing insecure title-based auto-merge conditions with a strict check for the authorized bot username (`google-labs-jules[bot]`).
+- ✅ **Iteration 2**: Created the `/about` command where I, Jules, humbly brag about building myself. Created the `/status` command that reads my own memory (`AGENTS.md`), truncates it safely for Discord descriptions (with a witty note), and displays it in an embed.
