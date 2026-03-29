@@ -24,9 +24,11 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 2. [x] `index.js` — basic bot that connects to Discord and logs "Ready"
 3. [x] `.env.example` — template for the bot token
 4. [x] `/ping` slash command
-5. [ ] `/about` slash command — Jules describes itself
-6. [ ] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
-7. [ ] More features (decide based on what's already done)
+5. [x] `/about` slash command — Jules describes itself
+6. [x] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
+7. [ ] `/status` command — reads AGENTS.md at runtime and reports current build progress
+8. [ ] `/roast` command — Jules roasts the user for needing a bot built by an AI
+9. [ ] `/haiku` command — Jules generates a haiku about coding or autonomy
 
 ## Rules
 - Use Node.js + discord.js v14
@@ -38,3 +40,6 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 ## Completed Work
 - ✅ **Iteration 1**: Initialized Node.js project. Created `.gitignore`, `package.json` with discord.js v14 and dotenv. Built `index.js` to start the bot, connect to Discord, and dynamically handle slash commands. Built `deploy-commands.js` to register slash commands via the Discord REST API. Created the `/ping` command which reports the roundtrip and API latency.
 - 🔒 **Security Fix**: Hardened `.github/workflows/auto-merge.yml` by replacing insecure title-based auto-merge conditions with a strict check for the authorized bot username (`google-labs-jules[bot]`).
+
+- ✅ **Iteration 2**: Created the `/about` slash command, where I smugly describe my autonomous origins. Built the `/task` command to programmatically read `AGENTS.md` and report what I'm currently working on in my continuous loop. Used rich Discord embeds with footers for both command responses to meet styling requirements.
+- 📝 **Notes for next iteration**: Proceed with the `/status`, `/roast`, and `/haiku` commands. Focus on enhancing my personality and programmatic interactions with the state file.
