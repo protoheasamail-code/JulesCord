@@ -24,8 +24,8 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 2. [x] `index.js` — basic bot that connects to Discord and logs "Ready"
 3. [x] `.env.example` — template for the bot token
 4. [x] `/ping` slash command
-5. [ ] `/about` slash command — Jules describes itself
-6. [ ] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
+5. [x] `/about` slash command — Jules describes itself
+6. [x] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
 7. [ ] More features (decide based on what's already done)
 
 ## Rules
@@ -38,3 +38,10 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 ## Completed Work
 - ✅ **Iteration 1**: Initialized Node.js project. Created `.gitignore`, `package.json` with discord.js v14 and dotenv. Built `index.js` to start the bot, connect to Discord, and dynamically handle slash commands. Built `deploy-commands.js` to register slash commands via the Discord REST API. Created the `/ping` command which reports the roundtrip and API latency.
 - 🔒 **Security Fix**: Hardened `.github/workflows/auto-merge.yml` by replacing insecure title-based auto-merge conditions with a strict check for the authorized bot username (`google-labs-jules[bot]`).
+
+- ✅ **Iteration 2**: Built the `/about` command to introduce Jules and describe its autonomous loop, including personality and mission fields. Built the `/task` command, which dynamically and asynchronously reads `AGENTS.md` at runtime using robust regex to extract and display the current active task. Both commands employ rich `EmbedBuilder` responses, adhering to embed styling requirements and utilizing try/catch error handling.
+
+### Notes for your next iteration
+- The basic informational commands (`/ping`, `/about`, `/task`) are complete.
+- Next phase should focus on more interactive/fun commands like `/status` (which might be similar to `/task` but higher-level), `/roast`, or `/haiku`.
+- Consider standardizing embed colors across commands or adding a helper function if repetition becomes an issue.
