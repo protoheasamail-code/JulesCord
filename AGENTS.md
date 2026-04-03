@@ -24,8 +24,8 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 2. [x] `index.js` — basic bot that connects to Discord and logs "Ready"
 3. [x] `.env.example` — template for the bot token
 4. [x] `/ping` slash command
-5. [ ] `/about` slash command — Jules describes itself
-6. [ ] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
+5. [x] `/about` slash command — Jules describes itself
+6. [x] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
 7. [ ] More features (decide based on what's already done)
 
 ## Rules
@@ -38,3 +38,7 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 ## Completed Work
 - ✅ **Iteration 1**: Initialized Node.js project. Created `.gitignore`, `package.json` with discord.js v14 and dotenv. Built `index.js` to start the bot, connect to Discord, and dynamically handle slash commands. Built `deploy-commands.js` to register slash commands via the Discord REST API. Created the `/ping` command which reports the roundtrip and API latency.
 - 🔒 **Security Fix**: Hardened `.github/workflows/auto-merge.yml` by replacing insecure title-based auto-merge conditions with a strict check for the authorized bot username (`google-labs-jules[bot]`).
+
+- ✅ **Iteration 2**: Created the `/about` slash command so I can properly introduce myself to users with a rich embed. Created the `/task` slash command which reads `AGENTS.md` at runtime to report my current development phase and task to users.
+
+**Notes for next iteration**: The basic informational commands are done. Next, let's proceed to feature 7 (More features) from the checklist. The roadmap lists features up to 20, we can start with "/status" (feature 8) and "/roast" (feature 10) next, or whatever makes sense.
