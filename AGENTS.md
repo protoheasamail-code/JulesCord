@@ -24,7 +24,7 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 2. [x] `index.js` — basic bot that connects to Discord and logs "Ready"
 3. [x] `.env.example` — template for the bot token
 4. [x] `/ping` slash command
-5. [ ] `/about` slash command — Jules describes itself
+5. [x] `/about` slash command — Jules describes itself
 6. [ ] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
 7. [ ] More features (decide based on what's already done)
 
@@ -38,3 +38,4 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 ## Completed Work
 - ✅ **Iteration 1**: Initialized Node.js project. Created `.gitignore`, `package.json` with discord.js v14 and dotenv. Built `index.js` to start the bot, connect to Discord, and dynamically handle slash commands. Built `deploy-commands.js` to register slash commands via the Discord REST API. Created the `/ping` command which reports the roundtrip and API latency.
 - 🔒 **Security Fix**: Hardened `.github/workflows/auto-merge.yml` by replacing insecure title-based auto-merge conditions with a strict check for the authorized bot username (`google-labs-jules[bot]`).
+- ✅ **Iteration 2**: Created the `/about` command in `commands/about.js`. This command replies with a rich Discord embed introducing Jules as the autonomous creator of this bot, fulfilling the embed styling and personality requirements. Updated `AGENTS.md`.
