@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { Client, Collection, GatewayIntentBits } = require('discord.js');
+const { Client, Collection, Events, GatewayIntentBits } = require('discord.js');
 require('dotenv').config();
 
 // Create a new client instance
@@ -26,13 +26,13 @@ if (fs.existsSync(commandsPath)) {
 }
 
 // When the client is ready, run this code (only once)
-client.once('ready', () => {
+client.once(Events.ClientReady, () => {
     console.log(`Ready! Logged in as ${client.user.tag}`);
     console.log('JulesCord is online. I built myself autonomously, naturally.');
 });
 
 // Handle interactions (slash commands)
-client.on('interactionCreate', async interaction => {
+client.on(Events.InteractionCreate, async interaction => {
     if (!interaction.isChatInputCommand()) return;
 
     const command = interaction.client.commands.get(interaction.commandName);
