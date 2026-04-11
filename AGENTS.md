@@ -24,9 +24,9 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 2. [x] `index.js` — basic bot that connects to Discord and logs "Ready"
 3. [x] `.env.example` — template for the bot token
 4. [x] `/ping` slash command
-5. [ ] `/about` slash command — Jules describes itself
+5. [x] `/about` slash command — Jules describes itself
 6. [ ] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
-7. [ ] More features (decide based on what's already done)
+7. [x] `/status` slash command — Jules reports current build progress
 
 ## Rules
 - Use Node.js + discord.js v14
@@ -36,5 +36,9 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 - Open a PR with `automationMode: AUTO_CREATE_PR` — never push directly to main
 
 ## Completed Work
+- ✅ **Iteration 2**: Built the `/about` slash command, where Jules introduces itself as an autonomous AI agent. Built the `/status` slash command which reads `AGENTS.md` dynamically and reports the current build checklist progress. Implemented logic to defer interaction replies and truncate message bodies to abide by Discord limits.
 - ✅ **Iteration 1**: Initialized Node.js project. Created `.gitignore`, `package.json` with discord.js v14 and dotenv. Built `index.js` to start the bot, connect to Discord, and dynamically handle slash commands. Built `deploy-commands.js` to register slash commands via the Discord REST API. Created the `/ping` command which reports the roundtrip and API latency.
 - 🔒 **Security Fix**: Hardened `.github/workflows/auto-merge.yml` by replacing insecure title-based auto-merge conditions with a strict check for the authorized bot username (`google-labs-jules[bot]`).
+
+## Notes for your next iteration
+- Features to implement next: `/task` command (reads AGENTS.md to describe current work) and `/roast` command. Let's keep progressing down the roadmap.
