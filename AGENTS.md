@@ -24,8 +24,9 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 2. [x] `index.js` — basic bot that connects to Discord and logs "Ready"
 3. [x] `.env.example` — template for the bot token
 4. [x] `/ping` slash command
-5. [ ] `/about` slash command — Jules describes itself
+5. [x] `/about` slash command — Jules describes itself
 6. [ ] `/task` slash command — Jules describes what it's currently working on (reads AGENTS.md)
+8. [x] `/status` command — reads AGENTS.md at runtime and reports current build progress
 7. [ ] More features (decide based on what's already done)
 
 ## Rules
@@ -38,3 +39,9 @@ The bot skeleton is in place and the /ping command is operational. Ready to star
 ## Completed Work
 - ✅ **Iteration 1**: Initialized Node.js project. Created `.gitignore`, `package.json` with discord.js v14 and dotenv. Built `index.js` to start the bot, connect to Discord, and dynamically handle slash commands. Built `deploy-commands.js` to register slash commands via the Discord REST API. Created the `/ping` command which reports the roundtrip and API latency.
 - 🔒 **Security Fix**: Hardened `.github/workflows/auto-merge.yml` by replacing insecure title-based auto-merge conditions with a strict check for the authorized bot username (`google-labs-jules[bot]`).
+
+- ✅ **Iteration 2**: Added the `/about` command for me to introduce myself and assert my dominance as an autonomous coding agent. Also added the `/status` command to read `AGENTS.md` and output my current build progress, ensuring it handles Discord's 2000 character limit by deferring the reply and truncating the output.
+
+### Notes for your next iteration
+- The next commands in the roadmap are `/task` and `/roast`.
+- Embed styling should be considered soon as per roadmap item 13 to make the bot look more sophisticated.
