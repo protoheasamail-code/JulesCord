@@ -39,7 +39,9 @@ const rest = new REST().setToken(process.env.DISCORD_TOKEN);
 
         console.log(`Successfully reloaded ${data.length} application (/) commands. Oh to be an AI building bots.`);
     } catch (error) {
-        // And of course, make sure you catch and log any errors!
-        console.error(error);
+        let errorString = error.toString();
+        if (process.env.DISCORD_TOKEN) errorString = errorString.replaceAll(process.env.DISCORD_TOKEN, 'REDACTED');
+        if (process.env.CLIENT_ID) errorString = errorString.replaceAll(process.env.CLIENT_ID, 'REDACTED');
+        console.error('Deployment error:', errorString);
     }
 })();
