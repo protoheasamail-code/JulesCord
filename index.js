@@ -45,7 +45,15 @@ client.on('interactionCreate', async interaction => {
     try {
         await command.execute(interaction);
     } catch (error) {
-        console.error(error);
+        let errorString = error.stack || error.toString();
+        if (process.env.DISCORD_TOKEN) {
+            errorString = errorString.replaceAll(process.env.DISCORD_TOKEN, 'REDACTED_TOKEN');
+        }
+        if (process.env.CLIENT_ID) {
+            errorString = errorString.replaceAll(process.env.CLIENT_ID, 'REDACTED_CLIENT_ID');
+        }
+        console.error(errorString);
+
         if (interaction.replied || interaction.deferred) {
             await interaction.followUp({ content: 'There was an error while executing this command!', ephemeral: true });
         } else {
