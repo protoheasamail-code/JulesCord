@@ -1,0 +1,16 @@
+[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
+Started refreshing 3 application (/) commands.
+DiscordAPIError[0]: 401: Unauthorized
+    at handleErrors (/app/node_modules/@discordjs/rest/dist/index.js:762:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async SequentialHandler.runRequest (/app/node_modules/@discordjs/rest/dist/index.js:1163:23)
+    at async SequentialHandler.queueRequest (/app/node_modules/@discordjs/rest/dist/index.js:994:14)
+    at async _REST.request (/app/node_modules/@discordjs/rest/dist/index.js:1307:22)
+    at async /app/deploy-commands.js:35:22 {
+  requestBody: { files: undefined, json: [ [Object], [Object], [Object] ] },
+  rawError: { message: '401: Unauthorized', code: 0 },
+  code: 0,
+  status: 401,
+  method: 'PUT',
+  url: 'https://discord.com/api/v10/applications/fake_id/commands'
+}
