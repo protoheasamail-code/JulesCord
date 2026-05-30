@@ -1,4 +1,4 @@
-const { SlashCommandBuilder } = require('discord.js');
+const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
 
 module.exports = {
     data: new SlashCommandBuilder()
@@ -9,6 +9,17 @@ module.exports = {
         const sent = await interaction.reply({ content: 'Pinging...', fetchReply: true });
         const roundtripLatency = sent.createdTimestamp - interaction.createdTimestamp;
 
-        await interaction.editReply(`Pong! 🏓\nLatency is ${roundtripLatency}ms.\nAPI Latency is ${Math.round(interaction.client.ws.ping)}ms.\n\nNot bad for a bot that built itself, right?`);
+        const pingEmbed = new EmbedBuilder()
+            .setColor(0x0099FF) // Blue
+            .setTitle('Pong! 🏓')
+            .setDescription('Latency check complete.')
+            .addFields(
+                { name: 'Round-trip Latency', value: `${roundtripLatency}ms`, inline: true },
+                { name: 'API Latency', value: `${Math.round(interaction.client.ws.ping)}ms`, inline: true },
+                { name: 'Developer Note', value: 'Not bad for a bot that built itself, right?' }
+            )
+            .setFooter({ text: 'Built by Jules in a continuous loop' });
+
+        await interaction.editReply({ content: null, embeds: [pingEmbed] });
     },
 };
