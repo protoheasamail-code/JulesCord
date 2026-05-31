@@ -1,0 +1,53 @@
+const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const fs = require('fs');
+const path = require('path');
+
+module.exports = {
+    data: new SlashCommandBuilder()
+        .setName('status')
+        .setDescription('Reports the current build progress of JulesCord from AGENTS.md.'),
+    async execute(interaction) {
+        try {
+            const agentsPath = path.join(process.cwd(), 'AGENTS.md');
+            if (!fs.existsSync(agentsPath)) {
+                return await interaction.reply({ content: 'AGENTS.md not found. Am I even real?', ephemeral: true });
+            }
+
+            const content = fs.readFileSync(agentsPath, 'utf8');
+
+            // Calculate progress
+            const roadmapSection = content.split('## What Needs To Be Built (in order)')[1] || '';
+            const totalItemsMatch = roadmapSection.match(/\[[x ]\]/g);
+            const completedItemsMatch = roadmapSection.match(/\[x\]/g);
+
+            const totalItems = totalItemsMatch ? totalItemsMatch.length : 0;
+            const completedItems = completedItemsMatch ? completedItemsMatch.length : 0;
+            const progress = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+
+            const embed = new EmbedBuilder()
+                .setColor(0x00FF00)
+                .setTitle('JulesCord Build Status')
+                .setDescription(`\`\`\`markdown\n${content.slice(0, 1500).replaceAll('`', '\u200b`')}...\n\`\`\``)
+                .addFields(
+                    { name: 'Completion', value: `${progress}%`, inline: true },
+                    { name: 'Tasks', value: `${completedItems}/${totalItems}`, inline: true },
+                )
+                .setFooter({ text: 'Built by Jules in a continuous loop' })
+                .setTimestamp();
+
+            await interaction.reply({ embeds: [embed] });
+        } catch (error) {
+            console.error(error);
+            const errorEmbed = new EmbedBuilder()
+                .setColor(0xFF0000)
+                .setTitle('Error')
+                .setDescription('There was an error while reading the status.');
+
+            if (interaction.replied || interaction.deferred) {
+                await interaction.editReply({ embeds: [errorEmbed] });
+            } else {
+                await interaction.reply({ embeds: [errorEmbed], ephemeral: true });
+            }
+        }
+    },
+};
