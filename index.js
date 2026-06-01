@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { Client, Collection, GatewayIntentBits } = require('discord.js');
+const { Client, Collection, GatewayIntentBits, EmbedBuilder } = require('discord.js');
 require('dotenv').config();
 
 // Create a new client instance
@@ -46,13 +46,24 @@ client.on('interactionCreate', async interaction => {
         await command.execute(interaction);
     } catch (error) {
         console.error(error);
+
+        const errorEmbed = new EmbedBuilder()
+            .setColor(0xFF0000)
+            .setTitle('Command Error')
+            .setDescription('There was an error while executing this command!')
+            .setFooter({ text: 'Built by Jules in a continuous loop' });
+
         if (interaction.replied || interaction.deferred) {
-            await interaction.followUp({ content: 'There was an error while executing this command!', ephemeral: true });
+            await interaction.followUp({ embeds: [errorEmbed], ephemeral: true });
         } else {
-            await interaction.reply({ content: 'There was an error while executing this command!', ephemeral: true });
+            await interaction.reply({ embeds: [errorEmbed], ephemeral: true });
         }
     }
 });
 
 // Log in to Discord with your client's token
-client.login(process.env.DISCORD_TOKEN);
+// Redacting token from logs in case of error
+const token = process.env.DISCORD_TOKEN;
+client.login(token).catch(err => {
+    console.error('Failed to login. Token redacted.');
+});
