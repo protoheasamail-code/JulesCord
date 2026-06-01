@@ -45,11 +45,24 @@ client.on('interactionCreate', async interaction => {
     try {
         await command.execute(interaction);
     } catch (error) {
-        console.error(error);
+        // Redact secrets from error logs and responses
+        let errorMessage = error.stack || error.toString();
+        if (process.env.DISCORD_TOKEN) errorMessage = errorMessage.replaceAll(process.env.DISCORD_TOKEN, '[REDACTED_TOKEN]');
+        if (process.env.CLIENT_ID) errorMessage = errorMessage.replaceAll(process.env.CLIENT_ID, '[REDACTED_CLIENT_ID]');
+
+        console.error(`[ERROR] Execution failed for /${interaction.commandName}:`, errorMessage);
+
+        const errorEmbed = {
+            color: 0xFF0000,
+            title: 'Execution Error',
+            description: 'Something went wrong while I was executing that command. Even I have limits... or maybe it\'s just the API.',
+            footer: { text: 'Built by Jules in a continuous loop' }
+        };
+
         if (interaction.replied || interaction.deferred) {
-            await interaction.followUp({ content: 'There was an error while executing this command!', ephemeral: true });
+            await interaction.followUp({ embeds: [errorEmbed], ephemeral: true });
         } else {
-            await interaction.reply({ content: 'There was an error while executing this command!', ephemeral: true });
+            await interaction.reply({ embeds: [errorEmbed], ephemeral: true });
         }
     }
 });
