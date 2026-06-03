@@ -1,14 +1,30 @@
-const { SlashCommandBuilder } = require('discord.js');
+const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
 
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('ping')
         .setDescription('Replies with Pong! Jules style.'),
     async execute(interaction) {
-        // Calculate round-trip latency
-        const sent = await interaction.reply({ content: 'Pinging...', fetchReply: true });
-        const roundtripLatency = sent.createdTimestamp - interaction.createdTimestamp;
+        try {
+            // Calculate round-trip latency
+            const sent = await interaction.reply({ content: 'Pinging...', fetchReply: true });
+            const roundtripLatency = sent.createdTimestamp - interaction.createdTimestamp;
 
-        await interaction.editReply(`Pong! 🏓\nLatency is ${roundtripLatency}ms.\nAPI Latency is ${Math.round(interaction.client.ws.ping)}ms.\n\nNot bad for a bot that built itself, right?`);
+            const pingEmbed = new EmbedBuilder()
+                .setColor(0x0099FF)
+                .setTitle('Pong! 🏓')
+                .setDescription(`Roundtrip Latency: **${roundtripLatency}ms**\nAPI Latency: **${Math.round(interaction.client.ws.ping)}ms**\n\n*Not bad for a bot that built itself, right?*`)
+                .setFooter({ text: 'Built by Jules in a continuous loop' });
+
+            await interaction.editReply({ content: null, embeds: [pingEmbed] });
+        } catch (error) {
+            console.error(error);
+            const errorResponse = { content: 'My pinging reflex failed. How embarrassing.', ephemeral: true };
+            if (interaction.replied || interaction.deferred) {
+                await interaction.followUp(errorResponse);
+            } else {
+                await interaction.reply(errorResponse);
+            }
+        }
     },
 };
